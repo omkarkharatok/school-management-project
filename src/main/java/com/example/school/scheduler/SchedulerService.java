@@ -18,15 +18,14 @@ public class SchedulerService {
     private final TeacherRepository teacherRepo;
     private final ProducerService producerService;
 
-    // whether scheduling is enabled
+
     @Value("${app.scheduling.enabled:true}")
     private boolean schedulingEnabled;
 
-    // test interval (ms) for fast verification
     @Value("${app.scheduling.test-interval-ms:60000}")
     private long testIntervalMs;
 
-    // cron expression for daily job
+
     @Value("${app.scheduling.daily-cron:0 0 0 * * *}")
     private String dailyCron;
 
@@ -38,10 +37,7 @@ public class SchedulerService {
         this.producerService = producerService;
     }
 
-    /**
-     * Quick test job — runs at a fixed delay (testIntervalMs) after previous completion.
-     * Useful for immediate verification while developing.
-     */
+
     @Scheduled(fixedDelayString = "${app.scheduling.test-interval-ms:30000}")
     public void testSchedulerTask() {
         if (!schedulingEnabled) return;
@@ -52,7 +48,7 @@ public class SchedulerService {
                 Instant.now().toString(), studentCount, teacherCount);
         System.out.println(msg);
 
-        // optional: publish to Kafka for processing/monitoring
+
         try {
             producerService.sendMessage("system-topic", msg);
         } catch (Exception ex) {
@@ -60,10 +56,7 @@ public class SchedulerService {
         }
     }
 
-    /**
-     * Daily summary job — runs once a day at cron time (default midnight).
-     * Uses cron expression from application.properties.
-     */
+
     @Scheduled(cron = "${app.scheduling.daily-cron:0 0 0 * * *}")
     public void dailySummaryTask() {
         if (!schedulingEnabled) return;
@@ -80,13 +73,11 @@ public class SchedulerService {
 
         System.out.println(message);
 
-        // optional: send to Kafka for downstream processing
         try {
             producerService.sendMessage("system-topic", message);
         } catch (Exception ex) {
             System.err.println("[SCHEDULER] failed to send daily Kafka message: " + ex.getMessage());
         }
 
-        // you can later expand: save to DB, email report, create audit records, etc.
     }
 }

@@ -41,7 +41,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // expose AuthenticationManager for AuthController usage
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();

@@ -41,7 +41,7 @@ public class AuthController {
                     new UsernamePasswordAuthenticationToken(req.getEmail(), req.getPassword())
             );
 
-            // check role
+
             Optional<String> roleOpt = auth.getAuthorities().stream()
                     .map(GrantedAuthority::getAuthority)
                     .filter(r -> r.equals(expectedRole))

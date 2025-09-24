@@ -14,6 +14,6 @@ public class ProducerService {
 
     public void sendMessage(String topic, String message) {
         kafkaTemplate.send(topic, message);
-        System.out.println("✅ Sent message: " + message + " to topic: " + topic);
+        System.out.println("Sent message: " + message + " to topic: " + topic);
     }
 }
